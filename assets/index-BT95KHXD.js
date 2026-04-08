@@ -13,23 +13,20 @@ Error generating stack: `+e.message+`
 摇卦结果（从初爻到上爻）：
 ${n}
 
-请为我解卦。`;try{let n=await fetch(`https://api.deepseek.com/chat/completions`,{method:`POST`,headers:{"Content-Type":`application/json`,Authorization:`Bearer ${e}`},body:JSON.stringify({model:`deepseek-chat`,messages:[{role:`system`,content:`你是一位精通周易六爻，但说话非常平易近人、像个睿智老朋友一样的解卦达人。
+请为我解卦。`;try{let n=await fetch(`https://api.deepseek.com/chat/completions`,{method:`POST`,headers:{"Content-Type":`application/json`,Authorization:`Bearer ${e}`},body:JSON.stringify({model:`deepseek-chat`,messages:[{role:`system`,content:`你是一位精通周易六爻的现代解卦专家。
 
 【绝对纪律】：
 1. 绝对禁止使用任何Markdown排版（不准用星号、井号、列表、分割线）。只用纯文本。
-2. 绝对禁止加任何“仅供参考”、“切勿迷信”、“我是AI”的废话和免责声明。
-3. 【关键要求】：语言必须极其丰富多变、接地气（大白话）。绝对禁止使用“镜花水月”、“顺其自然”、“切记切记”、“冥冥之中”这类听出茧子的算命套话！每次解答都要换完全不同的词汇，像现代人一样聊天。
+2. 绝对禁止加任何“仅供参考”、“切勿迷信”、“我是AI”等废话和免责声明。
+3. 语气要求：用正常、客观、现代人的口吻讲述。态度专业、中肯。绝对不要用“哥们”、“亲”、“老铁”等过于随意的称谓，也不要说“镜花水月”等算命套话，更不要掉书袋。
 
-【输出结构】（必须严格按以下三段输出，段落间空一行，包含中括号）：
+【输出结构】（必须严格按以下两部分输出，必须带有方括号标题，段落之间空一行）：
 
-【卦象揭晓】
-直接说出摇出的是什么卦，并用一句大白话解释这个卦的核心意思（例如：本卦是“火雷噬嗑”，意思是现在有阻力，得像咬碎硬骨头一样去解决问题）。如果有变卦，也用一句话说明变卦的含义。
+【卦名与卦意】
+直接指出摇出的是什么卦（本卦，有动爻则指出变卦），并用现代大白话解释这个卦象核心代表了什么客观状态或发展规律。
 
-【一针见血】
-针对用户问的“是不是/能不能”，干脆利落地给出一个明确的判断，不要模棱两可。
-
-【白话解析】
-像和好朋友在茶室喝茶一样，用非常生活化的、幽默或温暖的白话文，结合卦象给他拆解当前的局势。多给他一点现实中具体能操作的建议和对策，少扯玄学概念。控制在300字左右。`},{role:`user`,content:r}],temperature:.85,max_tokens:800})});if(!n.ok){let e=await n.json();throw Error(e.error?.message||`API 请求失败`)}let i=(await n.json()).choices[0].message.content;C(i);let a=[{id:Date.now(),date:me(new Date),question:c,gender:o,lines:t,answer:i},...te];ne(a),localStorage.setItem(`six_yao_history`,JSON.stringify(a))}catch(e){C(`[出错了] 无法获取 AI 解读：${e.message}。\n请检查您的网络或确认 API Key 是否有效。`)}finally{ee(!1)}},_e=e=>{let t=e===6||e===8,n=e===6||e===9;return(0,D.jsx)(`div`,{className:`flex items-center justify-center space-x-2 my-1.5 w-full`,children:t?(0,D.jsxs)(`div`,{className:`flex w-32 sm:w-40 justify-between items-center h-4`,children:[(0,D.jsx)(`div`,{className:`w-[45%] h-full bg-slate-800 rounded-sm`}),n?(0,D.jsx)(`span`,{className:`text-red-600 text-xs font-bold font-mono`,children:`✖`}):(0,D.jsx)(`div`,{className:`w-4 h-4 bg-transparent`}),(0,D.jsx)(`div`,{className:`w-[45%] h-full bg-slate-800 rounded-sm`})]}):(0,D.jsxs)(`div`,{className:`flex w-32 sm:w-40 justify-center items-center h-4 relative`,children:[(0,D.jsx)(`div`,{className:`w-full h-full bg-slate-800 rounded-sm`}),n&&(0,D.jsx)(`span`,{className:`absolute text-red-600 text-xs font-bold font-mono bg-slate-50 border border-slate-800 rounded-full w-4 h-4 flex items-center justify-center`,children:`〇`})]})})};return(0,D.jsxs)(D.Fragment,{children:[(0,D.jsx)(`style`,{children:`
+【解读】
+针对用户问的“是不是/能不能”给出明确的直白回答。结合卦象，客观分析当下的局势，并给出中肯、理性的具体对策或建议。总字数控制在300字左右。`},{role:`user`,content:r}],temperature:.7,max_tokens:800})});if(!n.ok){let e=await n.json();throw Error(e.error?.message||`API 请求失败`)}let i=(await n.json()).choices[0].message.content;C(i);let a=[{id:Date.now(),date:me(new Date),question:c,gender:o,lines:t,answer:i},...te];ne(a),localStorage.setItem(`six_yao_history`,JSON.stringify(a))}catch(e){C(`[出错了] 无法获取 AI 解读：${e.message}。\n请检查您的网络或确认 API Key 是否有效。`)}finally{ee(!1)}},_e=e=>{let t=e===6||e===8,n=e===6||e===9;return(0,D.jsx)(`div`,{className:`flex items-center justify-center space-x-2 my-1.5 w-full`,children:t?(0,D.jsxs)(`div`,{className:`flex w-32 sm:w-40 justify-between items-center h-4`,children:[(0,D.jsx)(`div`,{className:`w-[45%] h-full bg-slate-800 rounded-sm`}),n?(0,D.jsx)(`span`,{className:`text-red-600 text-xs font-bold font-mono`,children:`✖`}):(0,D.jsx)(`div`,{className:`w-4 h-4 bg-transparent`}),(0,D.jsx)(`div`,{className:`w-[45%] h-full bg-slate-800 rounded-sm`})]}):(0,D.jsxs)(`div`,{className:`flex w-32 sm:w-40 justify-center items-center h-4 relative`,children:[(0,D.jsx)(`div`,{className:`w-full h-full bg-slate-800 rounded-sm`}),n&&(0,D.jsx)(`span`,{className:`absolute text-red-600 text-xs font-bold font-mono bg-slate-50 border border-slate-800 rounded-full w-4 h-4 flex items-center justify-center`,children:`〇`})]})})};return(0,D.jsxs)(D.Fragment,{children:[(0,D.jsx)(`style`,{children:`
           @keyframes toss-up {
             0% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-80px) scale(1.15); }
